@@ -89,6 +89,10 @@ async function run() {
             const donorUsers = await donorUsersCollection.find().toArray();
             res.json(donorUsers);
         });
+        app.get('/dashboard/volunteer/users', async (req, res) => {
+            const donorUsers4volunteer = await donorUsersCollection.find().toArray();
+            res.json(donorUsers4volunteer);
+        });
 
         app.get('/donation-requests/:id', async (req, res) => {
             const id = req.params;
@@ -115,18 +119,38 @@ async function run() {
 
         app.post('/dashboard/donor/create-request', async (req, res) => {
             const requestData = req.body; // Assuming the booking data is sent in the request body
-            const result = await bloodRequests.insertOne(requestData);
-            res.json(result); // Send the result of the insertion back to the client
+            const result4bloodRequests = await bloodRequests.insertOne(requestData);
+            res.json(result4bloodRequests); // Send the result of the insertion back to the client
         });
 
         app.patch('/dashboard/admin/users/:id/block', async (req, res) => {
             const { id } = req.params;
             const updateData = req.body; // { isBlocked: true } or { isBlocked: false }
-            const result = await donorUsersCollection.updateOne(
+            const result4donorUsersCollection = await donorUsersCollection.updateOne(
                 { _id: new ObjectId(id) },
                 { $set: updateData }
             );
-            res.json(result);
+            res.json(result4donorUsersCollection);
+        });
+
+        app.patch('/dashboard/my-requests/:id/status', async (req, res) => {
+            const { id } = req.params;
+            const updateTableData = req.body; 
+            const result4bloodRequests = await bloodRequests.updateOne(
+                { _id: new ObjectId(id) },
+                { $set: updateTableData }
+            );
+            res.json(result4bloodRequests);
+        });
+
+        app.patch('/dashboard/admin/users/:id/role', async (req, res) => {
+            const { id } = req.params;
+            const updateUserTableData = req.body; 
+            const result4donorUsersCollection2 = await donorUsersCollection.updateOne(
+                { _id: new ObjectId(id) },
+                { $set: updateUserTableData }
+            );
+            res.json(result4donorUsersCollection2);
         });
 
         //================= Blood Bridge =================//
