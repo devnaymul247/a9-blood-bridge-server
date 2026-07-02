@@ -96,7 +96,7 @@ async function run() {
             res.json(result); // Send the result of the insertion back to the client
         });
 
-        app.patch('/dashboard/admin/users/:id', async (req, res) => {
+        app.patch('/dashboard/admin/users/:id/block', async (req, res) => {
             const { id } = req.params;
             const updateData = req.body; // { isBlocked: true } or { isBlocked: false }
             const result = await donorUsersCollection.updateOne(
@@ -108,63 +108,63 @@ async function run() {
 
         //================= Blood Bridge =================//
 
-        app.get('/doctor-appointments', async (req, res) => {
-            const doctors = await doctorCollection.find().toArray();
-            res.json(doctors);
-        });
+        // app.get('/doctor-appointments', async (req, res) => {
+        //     const doctors = await doctorCollection.find().toArray();
+        //     res.json(doctors);
+        // });
 
-        app.get('/doctor-appointments/:id', async (req, res) => {
-            const id = req.params;
-            // const {id} = req.params; // this is also same as above line
-            // console.log(id);
-            const doctors = await doctorCollection.findOne({ _id: new ObjectId(id) });
+        // app.get('/doctor-appointments/:id', async (req, res) => {
+        //     const id = req.params;
+        //     // const {id} = req.params; // this is also same as above line
+        //     // console.log(id);
+        //     const doctors = await doctorCollection.findOne({ _id: new ObjectId(id) });
 
-            res.json(doctors);
-        });
+        //     res.json(doctors);
+        // });
 
-        app.get('/booking/:userEmail', async (req, res) => {
-            const userEmailData = req.params.userEmail;
-            // console.log(userEmailData);
-            const bookings = await bookingsCollection.find({ userEmail: userEmailData }).toArray();
+        // app.get('/booking/:userEmail', async (req, res) => {
+        //     const userEmailData = req.params.userEmail;
+        //     // console.log(userEmailData);
+        //     const bookings = await bookingsCollection.find({ userEmail: userEmailData }).toArray();
 
-            res.json(bookings); // Send the list of bookings as a JSON response
-        });
+        //     res.json(bookings); // Send the list of bookings as a JSON response
+        // });
 
-        app.patch('/booking/:id', async (req, res) => {
-            const id = req.params; // Get the booking ID from the URL parameters
-            const updateData = req.body; // Extract ID and update data from request body
-            const result = await bookingsCollection.updateOne(
-                { _id: new ObjectId(id) },
-                { $set: updateData }
-            );
+        // app.patch('/booking/:id', async (req, res) => {
+        //     const id = req.params; // Get the booking ID from the URL parameters
+        //     const updateData = req.body; // Extract ID and update data from request body
+        //     const result = await bookingsCollection.updateOne(
+        //         { _id: new ObjectId(id) },
+        //         { $set: updateData }
+        //     );
 
-            // console.log(updateData);
-            res.json(result); // Send the result of the update back to the client
-        });
-        app.patch('/doctor-appointments/:id', async (req, res) => {
-            const { id } = req.params; // Get the booking ID from the URL parameters
-            // console.log(id);
-            const updateRating = req.body; // Extract ID and update data from request body
-            const result = await doctorCollection.updateOne(
-                { id: id },
-                { $set: updateRating }
-            );
+        //     // console.log(updateData);
+        //     res.json(result); // Send the result of the update back to the client
+        // });
+        // app.patch('/doctor-appointments/:id', async (req, res) => {
+        //     const { id } = req.params; // Get the booking ID from the URL parameters
+        //     // console.log(id);
+        //     const updateRating = req.body; // Extract ID and update data from request body
+        //     const result = await doctorCollection.updateOne(
+        //         { id: id },
+        //         { $set: updateRating }
+        //     );
 
-            // console.log(updateData);
-            res.json(result); // Send the result of the update back to the client
-        });
+        //     // console.log(updateData);
+        //     res.json(result); // Send the result of the update back to the client
+        // });
 
-        app.delete('/booking/:id', async (req, res) => {
-            const id = req.params; // Get the booking ID from the URL parameters
-            const result = await bookingsCollection.deleteOne({ _id: new ObjectId(id) });
-            res.json(result); // Send the result of the deletion back to the client
-        });
+        // app.delete('/booking/:id', async (req, res) => {
+        //     const id = req.params; // Get the booking ID from the URL parameters
+        //     const result = await bookingsCollection.deleteOne({ _id: new ObjectId(id) });
+        //     res.json(result); // Send the result of the deletion back to the client
+        // });
 
-        app.post('/booking', async (req, res) => {
-            const bookingData = req.body; // Assuming the booking data is sent in the request body
-            const result = await bookingsCollection.insertOne(bookingData);
-            res.json(result); // Send the result of the insertion back to the client
-        });
+        // app.post('/booking', async (req, res) => {
+        //     const bookingData = req.body; // Assuming the booking data is sent in the request body
+        //     const result = await bookingsCollection.insertOne(bookingData);
+        //     res.json(result); // Send the result of the insertion back to the client
+        // });
 
         // Send a ping to confirm a successful connection
         // TODO: Comment this before deploying the app to production
