@@ -76,12 +76,18 @@ async function run() {
 
         const db = client.db("Blood_Bridge");
         const bloodRequests = db.collection("bloodRequests");
+        const donorUsersCollection = db.collection("user");
         // const bookingsCollection = db.collection("bookings");
 
         //================= Blood Bridge =================//
          app.get('/dashboard/donor/my-requests', async (req, res) => {
             const donationRequests = await bloodRequests.find().toArray();
             res.json(donationRequests);
+        });
+         app.get('/dashboard/donor/profile/:emailID', async (req, res) => {
+            const {emailID} = req.params;
+            const donorUsers = await donorUsersCollection.findOne({ email: emailID });
+            res.json(donorUsers);
         });
 
         app.post('/dashboard/donor/create-request',  async (req, res) => {
