@@ -99,6 +99,20 @@ async function run() {
             res.json(singleDonationRequest);
         });
 
+        app.get('/dashboard/donor/:requesterEmail', async (req, res) => {
+            const userEmailData = req.params.requesterEmail;
+            // console.log(userEmailData);
+            const emailWiseBloodRequests = (await bloodRequests.find({ requesterEmail: userEmailData }).sort({ _id: -1 })
+                .limit(3).toArray()); // Get the first three requests for the user
+            res.json(emailWiseBloodRequests); // Send the list of blood requests as a JSON response
+        });
+        app.get('/dashboard/donor/my-requests/:requesterEmail', async (req, res) => {
+            const userEmailData = req.params.requesterEmail;
+            // console.log(userEmailData);
+            const emailWiseBloodRequests = await bloodRequests.find({ requesterEmail: userEmailData }).toArray();
+            res.json(emailWiseBloodRequests); // Send the list of blood requests as a JSON response
+        });
+
         app.post('/dashboard/donor/create-request', async (req, res) => {
             const requestData = req.body; // Assuming the booking data is sent in the request body
             const result = await bloodRequests.insertOne(requestData);
