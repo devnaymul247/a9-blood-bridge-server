@@ -80,20 +80,30 @@ async function run() {
         // const bookingsCollection = db.collection("bookings");
 
         //================= Blood Bridge =================//
-         app.get('/dashboard/donor/my-requests', async (req, res) => {
+        app.get('/dashboard/donor/my-requests', async (req, res) => {
             const donationRequests = await bloodRequests.find().toArray();
             res.json(donationRequests);
         });
-         app.get('/dashboard/donor/profile/:emailID', async (req, res) => {
-            const {emailID} = req.params;
-            const donorUsers = await donorUsersCollection.findOne({ email: emailID });
+
+        app.get('/dashboard/admin/users', async (req, res) => {
+            const donorUsers = await donorUsersCollection.find().toArray();
             res.json(donorUsers);
         });
 
-        app.post('/dashboard/donor/create-request',  async (req, res) => {
+        app.post('/dashboard/donor/create-request', async (req, res) => {
             const requestData = req.body; // Assuming the booking data is sent in the request body
             const result = await bloodRequests.insertOne(requestData);
             res.json(result); // Send the result of the insertion back to the client
+        });
+
+        app.patch('/dashboard/admin/users/:id', async (req, res) => {
+            const { id } = req.params;
+            const updateData = req.body; // { isBlocked: true } or { isBlocked: false }
+            const result = await donorUsersCollection.updateOne(
+                { _id: new ObjectId(id) },
+                { $set: updateData }
+            );
+            res.json(result);
         });
 
         //================= Blood Bridge =================//
@@ -112,7 +122,7 @@ async function run() {
             res.json(doctors);
         });
 
-        app.get('/booking/:userEmail',  async (req, res) => {
+        app.get('/booking/:userEmail', async (req, res) => {
             const userEmailData = req.params.userEmail;
             // console.log(userEmailData);
             const bookings = await bookingsCollection.find({ userEmail: userEmailData }).toArray();
@@ -120,7 +130,7 @@ async function run() {
             res.json(bookings); // Send the list of bookings as a JSON response
         });
 
-        app.patch('/booking/:id',  async (req, res) => {
+        app.patch('/booking/:id', async (req, res) => {
             const id = req.params; // Get the booking ID from the URL parameters
             const updateData = req.body; // Extract ID and update data from request body
             const result = await bookingsCollection.updateOne(
@@ -131,7 +141,7 @@ async function run() {
             // console.log(updateData);
             res.json(result); // Send the result of the update back to the client
         });
-        app.patch('/doctor-appointments/:id',  async (req, res) => {
+        app.patch('/doctor-appointments/:id', async (req, res) => {
             const { id } = req.params; // Get the booking ID from the URL parameters
             // console.log(id);
             const updateRating = req.body; // Extract ID and update data from request body
@@ -144,13 +154,13 @@ async function run() {
             res.json(result); // Send the result of the update back to the client
         });
 
-        app.delete('/booking/:id',  async (req, res) => {
+        app.delete('/booking/:id', async (req, res) => {
             const id = req.params; // Get the booking ID from the URL parameters
             const result = await bookingsCollection.deleteOne({ _id: new ObjectId(id) });
             res.json(result); // Send the result of the deletion back to the client
         });
 
-        app.post('/booking',  async (req, res) => {
+        app.post('/booking', async (req, res) => {
             const bookingData = req.body; // Assuming the booking data is sent in the request body
             const result = await bookingsCollection.insertOne(bookingData);
             res.json(result); // Send the result of the insertion back to the client
