@@ -80,7 +80,7 @@ async function run() {
         // const bookingsCollection = db.collection("bookings");
 
         //================= Blood Bridge =================//
-        app.get('/dashboard/donor/my-requests', async (req, res) => {
+        app.get('/donation-requests', async (req, res) => {
             const donationRequests = await bloodRequests.find().toArray();
             res.json(donationRequests);
         });
@@ -88,6 +88,15 @@ async function run() {
         app.get('/dashboard/admin/users', async (req, res) => {
             const donorUsers = await donorUsersCollection.find().toArray();
             res.json(donorUsers);
+        });
+
+        app.get('/donation-requests/:id', async (req, res) => {
+            const id = req.params;
+            // const {id} = req.params; // this is also same as above line
+            // console.log(id);
+            const singleDonationRequest = await bloodRequests.findOne({ _id: new ObjectId(id) });
+
+            res.json(singleDonationRequest);
         });
 
         app.post('/dashboard/donor/create-request', async (req, res) => {
